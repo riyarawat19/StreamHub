@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StreamHub</title>
+
+  <style>
+   body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: radial-gradient(circle at center, #0b1221, #050b18);
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Container that holds the main video grid and controls */
+#mainUI {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* Video grid centered and responsive */
+#video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  justify-content: center;
+  align-items: center;
+  background: rgba(25, 33, 56, 0.8);
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+  width: 80%;
+  max-width: 1000px;
+}
+
+/* Individual video tiles */
+#video-grid video {
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+/* Controls section below video */
+#controls {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.control-btn, #startStreamBtn, #inviteButton {
+  background: #1e293b;
+  border: none;
+  border-radius: 10px;
+  padding: 12px 20px;
+  color: #fff;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.control-btn:hover, #startStreamBtn:hover, #inviteButton:hover {
+  background: #2563eb;
+  box-shadow: 0 0 15px rgba(37, 99, 235, 0.5);
+}
+
+#startStreamBtn {
+  background: #dc2626;
+  font-weight: bold;
+}
+
+#startStreamBtn:hover {
+  background: #ef4444;
+  box-shadow: 0 0 15px rgba(239, 68, 68, 0.5);
+}
+
+  </style>
+</head>
+
+<body>
+  <!-- ROLE SELECTION -->
+  <div id="roleSelect">
+    <h1>StreamHub</h1>
+    <p class="subtitle">Host your stream or join as a guest!</p>
+    <button id="hostBtn">I’m the Host 🎬</button>
+    <button id="guestBtn">I’m a Guest 🙋‍♂️</button>
+  </div>
+
+  <!-- MAIN UI -->
+  <div id="mainUI" style="display:none;">
+    <h1>StreamHub</h1>
+    <p class="subtitle">Host your stream, invite guests, and go live on YouTube!</p>
+
+    <div id="video-grid"></div>
+    <div id="controls"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
